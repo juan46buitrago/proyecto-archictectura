@@ -1,0 +1,355 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "Almacén de Videojuegos - Microservicios",
+    "description": "Colección de pruebas para el taller de microservicios - Proyecto 2: Almacén de Videojuegos Físico y Virtual",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Checks",
+      "item": [
+        {
+          "name": "GET Gateway Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Catálogo Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Inventario Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3002/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3002",
+              "path": ["health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Órdenes Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3003/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3003",
+              "path": ["health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Pagos Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3004",
+              "path": ["health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Notificaciones Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3005/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3005",
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Catálogo de Juegos",
+      "item": [
+        {
+          "name": "GET Listar todos los juegos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/catalogo/juegos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "catalogo", "juegos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Detalle juego id=1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/catalogo/juegos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "catalogo", "juegos", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Crear nuevo juego",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Cyberpunk 2077\",\n  \"consola\": \"PC\",\n  \"genero\": \"RPG\",\n  \"precio\": 39.99,\n  \"tipo\": \"digital\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/catalogo/juegos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "catalogo", "juegos"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Inventario",
+      "item": [
+        {
+          "name": "GET Listar inventario completo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/inventario",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "inventario"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Inventario juego id=1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/inventario/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "inventario", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Flujo Principal - Orden Exitosa",
+      "item": [
+        {
+          "name": "POST Crear orden exitosa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"juego_id\": 1,\n  \"cantidad\": 1,\n  \"cliente_id\": \"cliente-001\",\n  \"canal\": \"online\",\n  \"metodo_pago\": \"tarjeta\",\n  \"simular_fallo_pago\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/ordenes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "ordenes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Consultar orden creada (id=1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/ordenes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "ordenes", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Listar todas las órdenes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/ordenes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "ordenes"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Test del Mono - Fallos",
+      "item": [
+        {
+          "name": "POST Orden con pago fallido (simular_fallo_pago=true)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"juego_id\": 2,\n  \"cantidad\": 1,\n  \"cliente_id\": \"cliente-002\",\n  \"canal\": \"online\",\n  \"metodo_pago\": \"tarjeta\",\n  \"simular_fallo_pago\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/ordenes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "ordenes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Pago con monto inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orden_id\": \"test-invalido\",\n  \"monto\": -10,\n  \"metodo_pago\": \"tarjeta\",\n  \"simular_fallo\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3004/pagos/procesar",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3004",
+              "path": ["pagos", "procesar"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Orden sin stock (juego_id=99 no existe)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"juego_id\": 99,\n  \"cantidad\": 1,\n  \"cliente_id\": \"cliente-003\",\n  \"canal\": \"online\",\n  \"metodo_pago\": \"efectivo\",\n  \"simular_fallo_pago\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/ordenes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "ordenes"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Notificaciones",
+      "item": [
+        {
+          "name": "GET Listar notificaciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3005/notificaciones",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3005",
+              "path": ["notificaciones"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

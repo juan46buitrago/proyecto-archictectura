@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+
+# Entorno
+.env
+.venv/
+venv/
+
+# Docker
+.dockerignore
+
+# Node (generador del doc)
+docs/node_modules/
+docs/package-lock.json
+docs/package.json
+
+# Datos de volúmenes locales
+data/
+
+# OS
+.DS_Store
+Thumbs.db

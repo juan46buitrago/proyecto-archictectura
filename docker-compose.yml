@@ -1,0 +1,159 @@
+version: '3.9'
+
+networks:
+  videojuegos-network:
+    driver: bridge
+
+volumes:
+  catalogo-data:
+  inventario-data:
+  ordenes-data:
+  pagos-data:
+  notificaciones-data:
+  monitoreo-data:
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - CATALOGO_URL=http://servicio-catalogo:3001
+      - INVENTARIO_URL=http://servicio-inventario:3002
+      - ORDENES_URL=http://servicio-ordenes:3003
+      - PAGOS_URL=http://servicio-pagos:3004
+      - NOTIFICACIONES_URL=http://servicio-notificaciones:3005
+    depends_on:
+      - servicio-catalogo
+      - servicio-inventario
+      - servicio-ordenes
+      - servicio-pagos
+      - servicio-notificaciones
+    networks:
+      - videojuegos-network
+    restart: on-failure
+
+  servicio-catalogo:
+    build: ./servicio-catalogo
+    ports:
+      - "3001:3001"
+    volumes:
+      - catalogo-data:/app/data
+    environment:
+      - DB_PATH=/app/data/catalogo.db
+    networks:
+      - videojuegos-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  servicio-inventario:
+    build: ./servicio-inventario
+    ports:
+      - "3002:3002"
+    volumes:
+      - inventario-data:/app/data
+    environment:
+      - DB_PATH=/app/data/inventario.db
+      - CATALOGO_URL=http://servicio-catalogo:3001
+    depends_on:
+      - servicio-catalogo
+    networks:
+      - videojuegos-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  servicio-ordenes:
+    build: ./servicio-ordenes
+    ports:
+      - "3003:3003"
+    volumes:
+      - ordenes-data:/app/data
+    environment:
+      - DB_PATH=/app/data/ordenes.db
+      - INVENTARIO_URL=http://servicio-inventario:3002
+      - PAGOS_URL=http://servicio-pagos:3004
+      - NOTIFICACIONES_URL=http://servicio-notificaciones:3005
+    depends_on:
+      - servicio-inventario
+      - servicio-pagos
+      - servicio-notificaciones
+    networks:
+      - videojuegos-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  servicio-pagos:
+    build: ./servicio-pagos
+    ports:
+      - "3004:3004"
+    volumes:
+      - pagos-data:/app/data
+    environment:
+      - DB_PATH=/app/data/pagos.db
+    networks:
+      - videojuegos-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3004/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  servicio-notificaciones:
+    build: ./servicio-notificaciones
+    ports:
+      - "3005:3005"
+    volumes:
+      - notificaciones-data:/app/data
+    environment:
+      - LOG_DIR=/app/data
+    networks:
+      - videojuegos-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  servicio-monitoreo:
+    build: ./servicio-monitoreo
+    ports:
+      - "3006:3006"
+    volumes:
+      - monitoreo-data:/app/data
+    environment:
+      - DB_PATH=/app/data/monitoreo.db
+      - GATEWAY_URL=http://api-gateway:3000/health
+      - CATALOGO_URL=http://servicio-catalogo:3001/health
+      - INVENTARIO_URL=http://servicio-inventario:3002/health
+      - ORDENES_URL=http://servicio-ordenes:3003/health
+      - PAGOS_URL=http://servicio-pagos:3004/health
+      - NOTIFICACIONES_URL=http://servicio-notificaciones:3005/health
+    depends_on:
+      - api-gateway
+      - servicio-catalogo
+      - servicio-inventario
+      - servicio-ordenes
+      - servicio-pagos
+      - servicio-notificaciones
+    networks:
+      - videojuegos-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
